@@ -329,11 +329,12 @@ class Work(Section):
                         output += datetime.strptime(element['endDate'], '%Y-%m-%d').strftime('%b %Y')+'}'
                 else:
                     output += "\\cventry{}"
-                output += f"{{{element['position']}}}{{{element['name']}}}{{}}{{}}{{{element['summary']}"
+                summary = element['summary'].replace("%", "\\%")
+                output += f"{{{element['position']}}}{{{element['name']}}}{{}}{{}}{{{summary}"
                 if 'highlights' in element.keys():
                     output += "\n%\n%\n\\begin{itemize}"
                     for highlight in element['highlights']:
-                        output += "\\item " + highlight + "\n"
+                        output += "\\item " + highlight.replace("%", "\\%") + "\n"
                     output += "\\end{itemize}\n%\n}\n"
                 else:
                     output += "}\n"
